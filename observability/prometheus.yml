@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'spring-services'
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - api_gateway:8080
+          - user-profile:8081
+          - profile_photo:8082
+          - auth_service:8083
